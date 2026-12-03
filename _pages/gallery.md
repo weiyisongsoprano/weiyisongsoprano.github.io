@@ -15,15 +15,15 @@ hide:
 # Photos listed here are shown large, on their own row, as "pauses" between the columns
 # (they stay at their normal place in the order). Landscape photos work best.
 feature:
-  - WechatIMG27551
+  - WechatIMG27551 # opener
   - "IMG_3345 2"
-  - WechatIMG27554
-# The gallery order, grouped by colour tone so the page flows from dark to light.
+  - boheme_musetta_lifted # closes the opera section
+  - IMG_0969 # closes the concert section
+# The gallery order, grouped by kind of photo (and by colour tone within each group).
 # File names without extension. Photos not listed here are added at the end.
 order:
-  # Dark stage, spotlight — black, then violet and blue light
+  # Opera on stage — dark, then violet and blue light
   - "WechatIMG27551"
-  - "DSC_6819"
   - "IMG_5960"
   - "IMG_3345 2"
   - "IMG_5947"
@@ -32,7 +32,10 @@ order:
   - "IMG_3347"
   - "IMG_5945"
   - "IMG_5944"
-  # Wine and burgundy — the orchestra concert
+  - "boheme_musetta_cafe"
+  - "boheme_musetta_lifted"
+  # Concerts and recitals, kept together — dark, wine, warm hall, then the white recital stage
+  - "DSC_6819"
   - "WechatIMG27565"
   - "IMG_3068"
   - "IMG_3069"
@@ -41,27 +44,31 @@ order:
   - "IMG_3081"
   - "IMG_3082"
   - "IMG_3083"
-  # Warm gold and amber
+  - "IMG_6536"
+  - "Screenshot 2025-03-01 at 17.37.03"
+  - "IMG_0592"
+  - "IMG_0598"
+  - "WechatIMG27574"
   - "WechatIMG27554"
+  - "IMG_0969"
+  # Offstage, on her own
+  - "IMG_0960"
+  - "IMG_0144"
+  - "IMG_2877"
+  - "WechatIMG27563"
+  - "WechatIMG27564"
+  - "WechatIMG27560"
+  # Studio portraits
+  - "headshot_sofa"
+  - "headshot_white_closeup"
+  - "headshot_white_hand"
+  # Photos with other people — towards the back
   - "WechatIMG27571"
   - "WechatIMG27550"
   - "WechatIMG27549"
   - "WechatIMG27579"
   - "WechatIMG27553"
-  # Light and neutral — recital stage, then daylight
-  - "IMG_6536"
-  - "Screenshot 2025-03-01 at 17.37.03"
-  - "IMG_0592"
-  - "IMG_0969"
-  - "IMG_0598"
-  - "IMG_0960"
-  - "IMG_0144"
-  - "IMG_2877"
   - "WechatIMG27570"
-  - "WechatIMG27563"
-  - "WechatIMG27564"
-  - "WechatIMG27560"
-  - "WechatIMG27574"
   # Hosting / microphone photos (kept at the end) — dark, reds, warm, green, blue, violet
   - "WechatIMG27567"
   - "WechatIMG27561"
