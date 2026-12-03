@@ -10,41 +10,46 @@ nav: true
 nav_order: 3
 # Add / reorder performances here. `id` is the YouTube video id (the part after "watch?v=").
 # The entry marked `featured: true` is the large video at the top (here and on the home page);
-# the others appear in the grid below, in this order.
+# the others appear in the grid below, in this order (roughly newest first, by YouTube publish date).
 videos:
+  - id: PLVmS267ejQ
+    title: "I Want Magic"
+    work: "A Streetcar Named Desire"
+    composer: "André Previn"
+  - id: IG2Yzd9xg_Y
+    title: "Quando me’n vo’"
+    work: "La bohème"
+    composer: "Giacomo Puccini"
   - id: i0bu6Eizo8U
     title: "Ferry Sisters swing moment"
+    portrait: true # vertical video: shown in an upright frame
     work: "The Eleanors"
     composer: "Jodi Goble"
     note: "World premiere · Savannah VOICE Festival"
+  - id: W4Em3OzLVLA
+    title: "A Night Mooring by Maple Bridge"
+    work: "枫桥夜泊"
+    composer: "Chinese Art Song"
+  - id: J_g5P9xa074
+    title: "Bevo al tuo fresco sorriso"
+    work: "La rondine"
+    composer: "Giacomo Puccini"
+    note: "Quartet · Live performance"
+  - id: aBZVmhbrerA
+    title: "Meine Lippen, sie küssen so heiß"
+    work: "Giuditta"
+    composer: "Franz Lehár"
   - id: h7CCMny7rqI
     title: "Godfather Death"
     featured: true
     work: "Transformations"
     composer: "Conrad Susa"
     note: "Orchestral · Live"
-  - id: aBZVmhbrerA
-    title: "Meine Lippen, sie küssen so heiß"
-    work: "Giuditta"
-    composer: "Franz Lehár"
-  - id: PLVmS267ejQ
-    title: "I Want Magic"
-    work: "A Streetcar Named Desire"
-    composer: "André Previn"
   - id: bAPj1S69O2c
     title: "Quando me’n vo’"
     work: "La bohème"
     composer: "Giacomo Puccini"
     note: "Live performance"
-  - id: IG2Yzd9xg_Y
-    title: "Quando me’n vo’"
-    work: "La bohème"
-    composer: "Giacomo Puccini"
-  - id: J_g5P9xa074
-    title: "Bevo al tuo fresco sorriso"
-    work: "La rondine"
-    composer: "Giacomo Puccini"
-    note: "Quartet · Live performance"
   - id: e34zCtESn_o
     title: "Transformations — full performance"
     work: "Carnegie Mellon Opera"
@@ -87,7 +92,8 @@ videos:
     {% for v in page.videos %}
       {% if v.id == featured.id %}{% continue %}{% endif %}
       {% assign n = n | plus: 1 %}
-      {% assign col = n | minus: 2 | modulo: 3 %}
+      {% assign col = n | minus: 2 | modulo: 2 %}
+      <div class="theatre__item{% if v.portrait %} theatre__item--portrait{% endif %}" data-drift="{% cycle '26', '-34', '-18', '30' %}">
       <button
         class="poster"
         type="button"
@@ -109,6 +115,7 @@ videos:
           {% if v.note %}<em>{{ v.note }}</em>{% endif %}
         </span>
       </button>
+      </div>
     {% endfor %}
   </div>
 

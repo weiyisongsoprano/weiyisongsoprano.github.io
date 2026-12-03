@@ -162,6 +162,7 @@
     var heroMedia = hero && $(".hero__media", hero);
     var words = $$("[data-words]");
     var zooms = $$("[data-scrollzoom]");
+    var drifts = $$("[data-drift]");
     var mx = 0,
       my = 0,
       cx = 0,
@@ -205,6 +206,16 @@
         var lit = reduce ? spans.length : Math.round(prog * spans.length);
         for (var i = 0; i < spans.length; i++) spans[i].classList.toggle("is-lit", i < lit);
       });
+
+      // Items drift at their own pace (data-drift = px of travel across the viewport).
+      if (!reduce && window.innerWidth > 760) {
+        drifts.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.bottom < -150 || r.top > vh + 150) return;
+          var p = clamp((vh - r.top) / (vh + r.height), 0, 1) - 0.5;
+          el.style.transform = "translate3d(0," + (p * parseFloat(el.getAttribute("data-drift"))).toFixed(1) + "px,0)";
+        });
+      }
 
       if (!reduce) {
         zooms.forEach(function (el) {
