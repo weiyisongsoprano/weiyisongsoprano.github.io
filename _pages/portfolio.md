@@ -29,7 +29,8 @@ videos:
   - id: W4Em3OzLVLA
     title: "A Night Mooring by Maple Bridge"
     work: "枫桥夜泊"
-    composer: "Chinese Art Song"
+    composer: "Yinghai Li"
+    note: "Chinese art song"
   - id: J_g5P9xa074
     title: "Bevo al tuo fresco sorriso"
     work: "La rondine"
@@ -52,6 +53,7 @@ videos:
     note: "Live performance"
   - id: e34zCtESn_o
     title: "Transformations — full performance"
+    cover: /assets/img/covers/transformations.jpg # optional: use this image instead of the YouTube thumbnail
     work: "Carnegie Mellon Opera"
     composer: "Conrad Susa"
     note: "Livestream · October 9, 2024"
@@ -70,7 +72,11 @@ videos:
     data-reveal="mask"
     data-tilt
   >
-    <img src="https://i.ytimg.com/vi/{{ featured.id }}/maxresdefault.jpg" data-yt="{{ featured.id }}" alt="" loading="eager">
+    {% if featured.cover %}
+      <img src="{{ featured.cover | relative_url }}" alt="" loading="eager">
+    {% else %}
+      <img src="https://i.ytimg.com/vi/{{ featured.id }}/maxresdefault.jpg" data-yt="{{ featured.id }}" alt="" loading="eager">
+    {% endif %}
     <span class="poster__shade"></span>
     <span class="poster__badge">Featured</span>
     <span class="poster__play" aria-hidden="true"><i></i></span>
@@ -104,7 +110,11 @@ videos:
         style="--d: {{ col }}"
       >
         <span class="poster__frame">
-          <img src="https://i.ytimg.com/vi/{{ v.id }}/maxresdefault.jpg" data-yt="{{ v.id }}" alt="" loading="lazy">
+          {% if v.cover %}
+            <img src="{{ v.cover | relative_url }}" alt="" loading="lazy">
+          {% else %}
+            <img src="https://i.ytimg.com/vi/{{ v.id }}/maxresdefault.jpg" data-yt="{{ v.id }}" alt="" loading="lazy">
+          {% endif %}
           <span class="poster__shade"></span>
           <span class="poster__play" aria-hidden="true"><i></i></span>
           <span class="poster__num">{{ n | prepend: '0' | slice: -2, 2 }}</span>

@@ -87,7 +87,11 @@ layout: default
       data-reveal="mask"
       data-tilt
     >
-      <img src="https://i.ytimg.com/vi/{{ featured.id }}/maxresdefault.jpg" data-yt="{{ featured.id }}" alt="" loading="lazy">
+      {% if featured.cover %}
+        <img src="{{ featured.cover | relative_url }}" alt="" loading="lazy">
+      {% else %}
+        <img src="https://i.ytimg.com/vi/{{ featured.id }}/maxresdefault.jpg" data-yt="{{ featured.id }}" alt="" loading="lazy">
+      {% endif %}
       <span class="poster__shade"></span>
       <span class="poster__play" aria-hidden="true"><i></i></span>
       <span class="poster__meta">
