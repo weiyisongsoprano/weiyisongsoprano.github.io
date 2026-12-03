@@ -1,133 +1,40 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        <span class="font-weight-bold">{{ site.last_name }}</span>
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+<div class="post bio">
+  <header class="post-header page-hero">
+    <p class="page-hero__eyebrow">Biography</p>
+    <h1 class="post-title page-hero__title" data-split>{{ site.first_name }} {{ site.last_name }}</h1>
+    <span class="page-hero__rule" aria-hidden="true"></span>
+    <p class="page-hero__desc">{% if page.subtitle and page.subtitle != '' %}{{ page.subtitle }}{% else %}Soprano{% endif %}</p>
   </header>
 
-  <article>
-    <div class="profile-content-wrapper">
-      {% if page.profile %}
-        <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-          {% if page.profile.image %}
-            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-            {% if page.profile.image_circular %}
-              {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-            {% else %}
-              {% assign profile_image_class = 'img-fluid z-depth-1
-        rounded' %}
-            {% endif %}
-            {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-        30vw, 95vw"{% endcapture %}
-            {%
-              include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-              cache_bust=true
-            %}
-          {% endif %}
-          {% if page.profile.more_info %}
-            <div class="more-info">{{ page.profile.more_info }}</div>
-          {% else %}
-            <div class="typed-info" style="min-height: 1.5em; height: 1.5em; text-align: center;"></div>
-            <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-            <script>
-              var options = {
-                strings: [
-                  "🎓 PhD Student @ CMU 🎓",
-                  "🎓 MS in Information Systems @ CMU 🎓",
-                  "🎓 BS in Applied mathematics @ UCSD 🎓",
-                  "💻 AI Researcher 💻",
-                  "📚 Lifelong Learner 📚"
-                ],
-                typeSpeed: 30,
-                backSpeed: 25,
-                backDelay: 2000,
-                startDelay: 500,
-                loop: true,
-                shuffle: false,
-                showCursor: false,
-                smartBackspace: true,
-                fadeOut: false,
-              };
-              var typed = new Typed(".typed-info", options);
-            </script>
-          {% endif %}
+  <article class="bio__grid">
+    {% if page.profile and page.profile.image %}
+      <aside class="bio__aside">
+        <figure class="bio__portrait" data-reveal="mask" data-tilt>
+          <img
+            src="{{ page.profile.image | prepend: '/assets/img/' | relative_url | bust_file_cache }}"
+            alt="Portrait of {{ site.first_name }} {{ site.last_name }}"
+            loading="eager"
+          >
+        </figure>
+        <div class="bio__card" data-reveal>
+          <p class="bio__card-label">Follow</p>
+          <div class="bio__social">{% include social.liquid %}</div>
+          <a class="link-stage" href="{{ '/contact/' | relative_url }}">Get in touch</a>
         </div>
-      {% endif %}
-
-      <div class="clearfix">{{ content }}</div>
-    </div>
-    
-    <div style="clear: both;"></div>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">🎉 News</a>
-      </h2>
-      {% include news.liquid limit=true %}
+      </aside>
     {% endif %}
 
-    <!-- Separator between News and Awards -->
-    {% if page.announcements and page.announcements.enabled and page.awards and page.awards.enabled %}
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--global-divider-color);">
-    {% endif %}
-
-    <!-- Awards -->
-    {% if page.awards and page.awards.enabled %}
-      <h2>
-        <a href="{{ '/awards/' | relative_url }}" style="color: inherit">🏆 Awards</a>
-      </h2>
-      <div class="awards">
-        <ul>
-          <li><strong>2025</strong> - TCS Presidential Fellowship, Carnegie Mellon University</li>
-          <li><strong>2024</strong> - <a href="https://www.cs.cmu.edu/cmlh/2024-generative-ai-fellows">CMLH Fellowship in Generative AI in Healthcare</a>, Carnegie Mellon University</li>
-          <li><strong>2023</strong> - <a href="https://www.cs.cmu.edu/cmlh/digital-health-archive/cmlh-digital-health-fellows-2023">CMLH Fellowship in Digital Health Innovation</a>, Carnegie Mellon University</li>
-          <!-- Add more awards here -->
-        </ul>
-      </div>
-    {% endif %}
-
-    <!-- Separator between Awards and Selected Publications -->
-    {% if page.awards and page.awards.enabled and page.selected_papers %}
-      <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--global-divider-color);">
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">⭐ Selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
+    <div class="bio__text">{{ content }}</div>
   </article>
+
+  <nav class="next-act" data-reveal>
+    <a href="{{ '/portfolio/' | relative_url }}">
+      <small>Next</small>
+      <strong>Opera &amp; Performance</strong>
+      <i aria-hidden="true">→</i>
+    </a>
+  </nav>
 </div>

@@ -1,30 +1,29 @@
-{% capture footer_contents %}
-  &copy; Copyright {{ site.time | date: '%Y' }}
-  {{ site.first_name }}
-  {{ site.middle_name }}
-  {{ site.last_name }}. {{ site.footer_text }}
-  {% if site.impressum_path %}
-    <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-  {% endif %}
-  {% if site.last_updated %}
-    Last updated: {{ 'now' | date: '%B %d, %Y' }}.
-  {% endif %}
-{% endcapture %}
-
-{% if site.footer_fixed %}
-  <footer class="fixed-bottom" role="contentinfo">
-    <div class="container mt-0">
-      {{ footer_contents }}
+<footer class="stage-footer" role="contentinfo">
+  <div class="stage-footer__inner">
+    <div class="stage-footer__brand" data-reveal>
+      <span class="stage-footer__mark" aria-hidden="true">✦</span>
+      <a class="stage-footer__name" href="{{ '/' | relative_url }}">{{ site.first_name }} {{ site.last_name }}</a>
+      <span class="stage-footer__role">Soprano</span>
     </div>
-  </footer>
-{% else %}
-  <footer class="sticky-bottom mt-5" role="contentinfo">
-    {% if site.newsletter.enabled %}
-      {% include newsletter.liquid %}
-    {% endif %}
 
-    <div class="container">
-      {{ footer_contents }}
-    </div>
-  </footer>
-{% endif %}
+    <nav class="stage-footer__nav" aria-label="Footer" data-reveal>
+      {% assign sorted_pages = site.pages | sort: 'nav_order' %}
+      {% for p in sorted_pages %}
+        {% if p.nav and p.autogen == null and p.dropdown != true %}
+          <a href="{{ p.url | relative_url }}">{% if p.nav_name %}{{ p.nav_name }}{% else %}{{ p.title }}{% endif %}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+
+    <div class="stage-footer__social" data-reveal>{% include social.liquid %}</div>
+
+    <p class="stage-footer__fine">
+      &copy; {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }}. All rights reserved.
+      {% if site.last_updated %}Last updated: {{ 'now' | date: '%B %d, %Y' }}.{% endif %}
+      <span class="stage-footer__credit">
+        Built with <a href="https://jekyllrb.com/" target="_blank" rel="noopener">Jekyll</a> &amp;
+        <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener">al-folio</a>.
+      </span>
+    </p>
+  </div>
+</footer>

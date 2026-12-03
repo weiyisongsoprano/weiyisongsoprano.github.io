@@ -3,66 +3,118 @@ layout: page
 title: Gallery
 permalink: /gallery/
 description:
+eyebrow: Moments
+wide: true
 nav: true
 nav_order: 5
+# Photos listed here (file name without extension) are not shown in the gallery (the files stay in assets/pics).
+hide:
+  - WechatIMG27572
+  - IMG_3346 # near-duplicate of IMG_5960 (same moment); the vertical frame is kept
+  - "Screenshot 2025-03-01 at 11.37.11"
+# Photos listed here are shown large, on their own row, as "pauses" between the columns
+# (they stay at their normal place in the order). Landscape photos work best.
+feature:
+  - WechatIMG27551
+  - "IMG_3345 2"
+  - WechatIMG27554
+# The gallery order, grouped by colour tone so the page flows from dark to light.
+# File names without extension. Photos not listed here are added at the end.
+order:
+  # Dark stage, spotlight — black, then violet and blue light
+  - "WechatIMG27551"
+  - "DSC_6819"
+  - "IMG_5960"
+  - "IMG_3345 2"
+  - "IMG_5947"
+  - "IMG_5946"
+  - "IMG_5942"
+  - "IMG_3347"
+  - "IMG_5945"
+  - "IMG_5944"
+  # Wine and burgundy — the orchestra concert
+  - "WechatIMG27565"
+  - "IMG_3068"
+  - "IMG_3069"
+  - "IMG_3067"
+  - "IMG_3080"
+  - "IMG_3081"
+  - "IMG_3082"
+  - "IMG_3083"
+  # Warm gold and amber
+  - "WechatIMG27554"
+  - "WechatIMG27571"
+  - "WechatIMG27550"
+  - "WechatIMG27549"
+  - "WechatIMG27579"
+  - "WechatIMG27553"
+  # Light and neutral — recital stage, then daylight
+  - "IMG_6536"
+  - "Screenshot 2025-03-01 at 17.37.03"
+  - "IMG_0592"
+  - "IMG_0969"
+  - "IMG_0598"
+  - "IMG_0960"
+  - "IMG_0144"
+  - "IMG_2877"
+  - "WechatIMG27570"
+  - "WechatIMG27563"
+  - "WechatIMG27564"
+  - "WechatIMG27560"
+  - "WechatIMG27574"
+  # Hosting / microphone photos (kept at the end) — dark, reds, warm, green, blue, violet
+  - "WechatIMG27567"
+  - "WechatIMG27561"
+  - "WechatIMG27556"
+  - "WechatIMG27555"
+  - "WechatIMG27568"
+  - "WechatIMG27569"
+  - "WechatIMG27575"
+  - "WechatIMG27557"
+  - "WechatIMG27558"
+  - "WechatIMG27562"
+  - "WechatIMG27547"
+  - "WechatIMG27548"
+  - "WechatIMG27573"
+  - "WechatIMG27552"
+  - "WechatIMG27566"
+  - "WechatIMG27559"
+  - "WechatIMG27576"
+  - "WechatIMG27578"
+  - "WechatIMG27577"
 ---
-
-<style>
-  /* Masonry layout — each photo shown at its full, uncropped aspect ratio */
-  .photo-gallery {
-    column-count: 3;
-    column-gap: 1rem;
-    margin-top: 1.5rem;
-  }
-
-  @media (max-width: 900px) {
-    .photo-gallery { column-count: 2; }
-  }
-
-  @media (max-width: 560px) {
-    .photo-gallery { column-count: 1; }
-  }
-
-  .photo-card {
-    break-inside: avoid;
-    margin-bottom: 1rem;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.1));
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-    background: var(--global-card-bg-color, #fff);
-  }
-
-  .photo-card:hover {
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-    transform: translateY(-3px);
-  }
-
-  .photo-card img {
-    display: block;
-    width: 100%;
-    height: auto; /* full image, no cropping */
-  }
-
-  .photo-card .caption {
-    padding: 0.6rem 0.9rem;
-    font-size: 0.9rem;
-    line-height: 1.3;
-    color: var(--global-text-color, #333);
-  }
-</style>
 
 <!--
   Photos are loaded automatically from assets/pics/.
   Drop new images into that folder and they will appear here on rebuild.
 -->
 
-<div class="photo-gallery">
-  {% assign pics = site.static_files | where_exp: "f", "f.path contains '/assets/pics/'" | sort: "name" %}
+{% assign all_pics = site.static_files | where_exp: "f", "f.path contains '/assets/pics/'" | sort: "name" %}
+{% assign pics = "" | split: "" %}
+{% for pic in all_pics %}
+  {% unless page.hide contains pic.basename %}{% assign pics = pics | push: pic %}{% endunless %}
+{% endfor %}
+
+<div class="photo-gallery" data-lightbox-group>
+  {% comment %} Order: page.order (as listed), then any photo not listed, by file name. {% endcomment %}
+  {% assign ordered = "" | split: "" %}
+  {% for name in page.order %}
+    {% for pic in pics %}
+      {% if pic.basename == name %}{% assign ordered = ordered | push: pic %}{% endif %}
+    {% endfor %}
+  {% endfor %}
   {% for pic in pics %}
-    <div class="photo-card">
-      <img src="{{ pic.path | relative_url }}" alt="{{ pic.basename }}" loading="lazy">
-    </div>
+    {% unless page.order contains pic.basename %}{% assign ordered = ordered | push: pic %}{% endunless %}
+  {% endfor %}
+
+  {% assign n = 0 %}
+  {% for pass in (1..1) %}
+    {% for pic in ordered %}
+      {% assign n = n | plus: 1 %}
+      <a class="photo-card{% if page.feature contains pic.basename %} photo-card--feature{% endif %}" href="{{ pic.path | relative_url }}" data-lightbox data-reveal style="--d: {{ n | modulo: 3 }}">
+        <img src="{{ pic.path | relative_url }}" alt="Weiyi Song — photograph {{ n }}" loading="lazy" decoding="async">
+        <span class="photo-card__num">{{ n | prepend: '00' | slice: -2, 2 }}</span>
+      </a>
+    {% endfor %}
   {% endfor %}
 </div>

@@ -1,150 +1,136 @@
 ---
-layout: none
+layout: default
 ---
+{%- assign bg = '/assets/img/background.JPEG' | relative_url -%}
+{%- assign opera = site.pages | where: 'permalink', '/portfolio/' | first -%}
+{%- assign featured = opera.videos | where: 'featured', true | first -%}
+{%- unless featured -%}{%- assign featured = opera.videos | first -%}{%- endunless -%}
 
-<!DOCTYPE html>
-<html lang="{{ site.lang }}">
-  {% include head.liquid %}
-  <body class="fixed-top-nav">
-    {% include header.liquid %}
-    
-    <style>
-      /* Full-width hero - break out of container */
-      .home-hero {
-        width: 100vw;
-        position: relative;
-        left: 50%;
-        right: 50%;
-        margin-left: -50vw;
-        margin-right: -50vw;
-        height: 100vh;
-        background-size: cover;
-        background-position: center center;
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        text-align: left;
-        color: #fff;
-      }
+<!-- Overture: plays once per session, before the curtain rises -->
+<div class="overture" id="overture" aria-hidden="true">
+  <div class="overture__curtain overture__curtain--l"></div>
+  <div class="overture__curtain overture__curtain--r"></div>
+  <div class="overture__spot"></div>
+  <div class="overture__center">
+    <span class="overture__mark">✦</span>
+    <p class="overture__name" data-split>{{ site.first_name }} {{ site.last_name }}</p>
+    <span class="overture__rule"></span>
+    <p class="overture__role">Singer &nbsp;·&nbsp; Actor</p>
+  </div>
+  <button class="overture__skip" type="button" tabindex="-1">Skip</button>
+</div>
 
-      /* Gradient overlays for depth and text contrast */
-      .home-hero::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          to right,
-          rgba(0,0,0,0.52) 0%,
-          rgba(0,0,0,0.18) 55%,
-          rgba(0,0,0,0.0) 100%
-        );
-        pointer-events: none;
-      }
+<!-- Act 0: hero -->
+<section class="hero" id="hero">
+  <div class="hero__media" data-parallax>
+    <div class="hero__img" style="background-image: url('{{ bg }}');"></div>
+  </div>
+  <div class="hero__shade"></div>
+  <canvas class="hero__dust" data-dust aria-hidden="true"></canvas>
 
-      .home-hero::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 220px;
-        background: linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 100%);
-        pointer-events: none;
-      }
-
-      /* Hide footer */
-      footer {
-        display: none !important;
-      }
-
-      body {
-        overflow: hidden;
-      }
-
-      .home-hero .home-inner {
-        max-width: 54rem;
-        padding-left: 8%;
-        padding-right: 2rem;
-        position: relative;
-        z-index: 1;
-      }
-
-      .home-hero .home-name {
-        font-family: 'Cormorant Garamond', serif;
-        font-size: 5rem;
-        font-weight: 300;
-        font-style: italic;
-        letter-spacing: 0.15rem;
-        text-transform: none;
-        text-shadow: 0 2px 20px rgba(0,0,0,0.5);
-        margin: 0;
-        line-height: 1.15;
-        color: #f5ebe0;
-      }
-
-      .home-hero .home-subtitle {
-        font-family: 'Cormorant Garamond', serif;
-        font-size: 1.6rem;
-        font-weight: 300;
-        font-style: italic;
-        margin-top: 0.8rem;
-        opacity: 0.88;
-        letter-spacing: 0.2rem;
-        text-transform: none;
-        color: #f5ebe0;
-      }
-
-      /* Scroll hint arrow */
-      .scroll-hint {
-        position: absolute;
-        bottom: 2.5rem;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 2;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-        opacity: 0.45;
-        animation: scrollBounce 2.2s ease-in-out infinite;
-      }
-
-      .scroll-hint span {
-        display: block;
-        width: 1px;
-        height: 48px;
-        background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.7));
-      }
-
-      @keyframes scrollBounce {
-        0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.45; }
-        50%       { transform: translateX(-50%) translateY(8px); opacity: 0.7; }
-      }
-
-      @media (max-width: 768px) {
-        .home-hero { height: calc(100vh - 56px); }
-        .home-hero .home-inner { padding-left: 6%; }
-        .home-hero .home-name { font-size: 2.4rem; }
-        .home-hero .home-subtitle { font-size: 1.05rem; }
-        .scroll-hint { display: none; }
-      }
-    </style>
-
-    {%- assign bg = '/assets/img/background.JPEG' | relative_url -%}
-
-    <div class="home-hero" style="background-image: url('{{ bg }}');">
-      <div class="home-inner">
-        <h1 class="home-name">
-          {% if site.title == 'blank' %}
-            <span>{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}</span>
-          {% else %}
-            {{ site.title }}
-          {% endif %}
-        </h1>
-        <p class="home-subtitle">Singer, Actor</p>
-      </div>
-      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  <div class="hero__inner">
+    <p class="hero__eyebrow"><span></span>Soprano</p>
+    <h1 class="hero__name" data-split>{{ site.first_name }} {{ site.last_name }}</h1>
+    <p class="hero__subtitle">Singer <i>·</i> Actor</p>
+    <div class="hero__cta">
+      <a class="btn-stage" href="{{ '/portfolio/' | relative_url }}" data-magnetic><span>Watch performances</span><i class="btn-stage__arrow" aria-hidden="true">→</i></a>
+      <a class="link-stage" href="{{ '/about/' | relative_url }}">Biography</a>
     </div>
+  </div>
 
-  </body>
-</html>
+  <div class="hero__scroll" aria-hidden="true"><em>Scroll</em><span></span></div>
+</section>
+
+<!-- Statement -->
+<section class="statement" id="statement">
+  <p class="statement__text" data-words>
+    Opera is not just performance but shared storytelling — a moment of exchange with the audience that opens space
+    for feeling, reflection, and change.
+  </p>
+  <a class="link-stage" href="{{ '/about/' | relative_url }}" data-reveal>Read the biography</a>
+</section>
+
+<!-- Roles marquee -->
+<section class="roles" id="roles" aria-label="Selected roles">
+  <div class="roles__row">
+    <div class="roles__track">
+      {% for i in (1..2) %}
+        <span>Musetta <em>La bohème</em></span><b>✦</b> <span>Anne Sexton <em>Transformations</em></span><b>✦</b>
+        <span>Lisette <em>La rondine</em></span><b>✦</b> <span>Clorinda <em>Cinderella’s Royal Feast</em></span><b>✦</b>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="roles__row roles__row--rev">
+    <div class="roles__track">
+      {% for i in (1..2) %}
+        <span>Susie <em>The Eleanors</em></span><b>✦</b> <span>Sandman <em>Hänsel und Gretel</em></span><b>✦</b>
+        <span>Dew Fairy <em>Hänsel und Gretel</em></span><b>✦</b> <span>Musetta <em>La bohème</em></span><b>✦</b>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Featured performance -->
+{% if featured %}
+  <section class="feature" id="feature">
+    <header class="section-head" data-reveal>
+      <p class="section-head__eyebrow">On stage</p>
+      <h2 class="section-head__title">Featured performance</h2>
+    </header>
+    <button
+      class="poster poster--feature"
+      type="button"
+      data-video="{{ featured.id }}"
+      data-title="{{ featured.title | escape }}"
+      data-reveal="mask"
+      data-tilt
+    >
+      <img src="https://i.ytimg.com/vi/{{ featured.id }}/maxresdefault.jpg" data-yt="{{ featured.id }}" alt="" loading="lazy">
+      <span class="poster__shade"></span>
+      <span class="poster__play" aria-hidden="true"><i></i></span>
+      <span class="poster__meta">
+        <small>{{ featured.composer }}{% if featured.work %} · {{ featured.work }}{% endif %}</small>
+        <strong>{{ featured.title }}</strong>
+      </span>
+    </button>
+    <p class="feature__more" data-reveal>
+      <a class="link-stage" href="{{ '/portfolio/' | relative_url }}">All performances</a>
+    </p>
+  </section>
+{% endif %}
+
+<!-- Acts: the rest of the house -->
+<section class="acts" id="acts">
+  <header class="section-head" data-reveal>
+    <p class="section-head__eyebrow">Programme</p>
+    <h2 class="section-head__title">Step inside</h2>
+  </header>
+  <div class="acts__row">
+    <a class="act" href="{{ '/about/' | relative_url }}" data-reveal style="--d: 0">
+      <span class="act__img" style="background-image: url('{{ '/assets/img/prof_pic.jpg' | relative_url }}'); background-position: 50% 22%;"></span>
+      <span class="act__num">I</span>
+      <span class="act__body"><small>The artist</small><strong>Biography</strong><em>Read →</em></span>
+    </a>
+    <a class="act" href="{{ '/portfolio/' | relative_url }}" data-reveal style="--d: 1">
+      <span class="act__img" style="background-image: url('{{ '/assets/pics/IMG_3081.jpg' | relative_url }}'); background-position: 50% 18%;"></span>
+      <span class="act__num">II</span>
+      <span class="act__body"><small>On stage</small><strong>Opera &amp; Performance</strong><em>Watch →</em></span>
+    </a>
+    <a class="act" href="{{ '/gallery/' | relative_url }}" data-reveal style="--d: 2">
+      <span class="act__img" style="background-image: url('{{ '/assets/pics/WechatIMG27565.jpg' | relative_url }}'); background-position: 50% 20%;"></span>
+      <span class="act__num">III</span>
+      <span class="act__body"><small>Moments</small><strong>Gallery</strong><em>View →</em></span>
+    </a>
+  </div>
+</section>
+
+<!-- Finale: contact -->
+<section class="finale" id="finale">
+  <div class="finale__img" style="background-image: url('{{ '/assets/img/prof_pic_2.jpg' | relative_url }}');" data-scrollzoom></div>
+  <div class="finale__shade"></div>
+  <div class="finale__inner">
+    <p class="section-head__eyebrow" data-reveal>Bookings &amp; collaborations</p>
+    <h2 class="finale__title" data-reveal>Let’s create something<br><em>together.</em></h2>
+    <a class="btn-stage" href="{{ '/contact/' | relative_url }}" data-magnetic data-reveal><span>Get in touch</span><i class="btn-stage__arrow" aria-hidden="true">→</i></a>
+  </div>
+</section>

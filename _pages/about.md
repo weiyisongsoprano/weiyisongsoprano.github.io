@@ -29,50 +29,7 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-<style>
-  /* Bio layout tweaks: keep images grouped with text (no absolute positioning) */
-  .profile-content-wrapper { position: relative; }
 
-  /* Secondary photo: float within text so it sits alongside paragraphs */
-  .bio-inline-figure {
-    float: left;
-    margin-right: 1.25rem;
-    margin-top: 0.6rem;
-    margin-bottom: 0.9rem;
-    /* match the profile container width (profile uses 30% at >=576px) */
-    width: 30%;
-    /* allow a reasonable cap on very narrow viewports */
-    max-width: 40%;
-    z-index: 5;
-  }
-
-  .bio-inline-figure figure { margin: 0; }
-
-  .bio-inline-figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-    box-shadow: 0 8px 28px rgba(0,0,0,0.35);
-  }
-
-  @media (max-width: 900px) {
-    .bio-inline-figure { float: none; width: 40%; max-width: 220px; margin: 0 auto 1rem; display: block; }
-  }
-
-  @media (max-width: 480px) {
-    .bio-inline-figure { display: none; }
-  }
-
-  /* Bio prose body text */
-  .post article .clearfix p {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.18rem;
-    font-weight: 400;
-    line-height: 1.9;
-    letter-spacing: 0.01em;
-  }
-</style>
 
 Chinese soprano Weiyi Song strives to integrate innovative, transformative storytelling to make classical vocal music more engaging and accessible, drawing inspiration from music’s profound ability to connect and heal. 
 
@@ -82,11 +39,11 @@ Weiyi’s artistry has taken her across continents and repertoires. This fall, s
 
 
 
-<div class="bio-inline-figure">
-  {% include figure.liquid path="assets/img/1.jpg" class="img-fluid z-depth-1 rounded" cache_bust=true alt="secondary portrait" %}
-</div>
+<figure class="bio-inline-figure" data-reveal="mask">
+  <img src="{{ '/assets/img/portrait_2.jpg' | relative_url }}" alt="Weiyi Song, portrait" loading="lazy">
+</figure>
 
-​​
+
 As a concert soloist, Weiyi has appeared in the Savannah VOICE Festival’s Aria and Coffee Concerts, as well as in major events in China, including the IAF West Lake Animation Biennale Opening Concert, the One Poem, One Song, One World series, and the Meng Dong Ge Yue contemporary vocal works concert. She toured as a featured soloist in the Talented Student Concert Series across Zhejiang Province and performed in the ensemble of Adriana Lecouvreur with Pittsburgh Festival Opera. She appeared in Die Fledermaus and Die Zauberflöte at the Zhejiang Conservatory of Music.
 
 Her stage experience extends beyond opera; she has collaborated as a guest artist in the China Academy of Art Works Exhibition and has been invited to host national music events, including the Golden Bell Awards, China’s largest vocal competition. In 2018, she was featured in the music video Look in Your Eyes, sung by renowned tenor Yijie Shi.

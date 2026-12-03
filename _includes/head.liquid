@@ -69,6 +69,27 @@
 {% elsif site.icon != blank %}
   <link rel="shortcut icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache}}">
 {% endif %}
+<!-- Stage design system: display fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&family=Italianno&display=swap"
+>
+<!-- Stage: decide before first paint whether to play the overture / enable motion -->
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) d.classList.add('reduce-motion');
+    try {
+      var isHome = {% if page.permalink == '/' %}true{% else %}false{% endif %};
+      var force = /[?&]overture=1/.test(location.search);
+      if (isHome && !reduce && (force || !sessionStorage.getItem('overturePlayed'))) d.classList.add('overture-on');
+    } catch (e) {}
+  })();
+</script>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
 <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url | bust_css_cache }}">
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">

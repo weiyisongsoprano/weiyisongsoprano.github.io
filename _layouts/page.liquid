@@ -9,9 +9,13 @@ layout: default
 {% endif %}
 
 <div class="post">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <p class="post-description">{{ page.description }}</p>
+  <header class="post-header page-hero">
+    {% if page.eyebrow %}<p class="page-hero__eyebrow">{{ page.eyebrow }}</p>{% endif %}
+    <h1 class="post-title page-hero__title" data-split>{{ page.title }}</h1>
+    <span class="page-hero__rule" aria-hidden="true"></span>
+    {% if page.description and page.description != '' %}
+      <p class="post-description page-hero__desc">{{ page.description }}</p>
+    {% endif %}
   </header>
 
   <article>
