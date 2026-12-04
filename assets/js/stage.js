@@ -632,7 +632,24 @@
         gal.appendChild(block);
         k = 0;
       };
+      var spread = null;
       items.forEach(function (el) {
+        if (el.classList.contains("photo-card--portrait")) {
+          // Studio portraits sit together in their own designed spread.
+          if (!spread) {
+            var label = document.createElement("p");
+            label.className = "photo-gallery__label";
+            label.textContent = "Portraits";
+            gal.appendChild(label);
+            spread = document.createElement("div");
+            spread.className = "photo-gallery__spread";
+            gal.appendChild(spread);
+          }
+          spread.appendChild(el);
+          block = null;
+          return;
+        }
+        spread = null;
         if (n > 1 && el.classList.contains("photo-card--feature")) {
           // A featured photo closes the current block and sits on its own row,
           // alternating left / right.

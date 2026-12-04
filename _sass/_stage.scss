@@ -2112,6 +2112,100 @@ html.hero-go {
   }
 }
 
+// The portrait spread: eight upright frames in a slow, asymmetric rhythm —
+// one large on the left, one large on the right, the rest stepping between them.
+.photo-gallery__label {
+  margin: clamp(4rem, 9vw, 8rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+  text-align: center;
+  font-family: var(--caps);
+  font-size: 0.68rem;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+
+  &::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 1px;
+    margin: 1.25rem auto 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+}
+
+.photo-gallery__spread {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  column-gap: clamp(14px, 2.4vw, 34px);
+  row-gap: clamp(2.5rem, 6vw, 5.5rem);
+  margin-bottom: clamp(4rem, 9vw, 8rem);
+
+  .photo-card {
+    margin: 0;
+  }
+
+  .photo-card:nth-child(8n + 1) {
+    grid-column: 1 / span 5;
+  }
+
+  .photo-card:nth-child(8n + 2) {
+    grid-column: 7 / span 3;
+    margin-top: clamp(3rem, 8vw, 7rem);
+  }
+
+  .photo-card:nth-child(8n + 3) {
+    grid-column: 10 / span 3;
+    margin-top: clamp(7rem, 18vw, 16rem);
+  }
+
+  .photo-card:nth-child(8n + 4) {
+    grid-column: 1 / span 3;
+    margin-top: clamp(5rem, 12vw, 11rem);
+  }
+
+  .photo-card:nth-child(8n + 5) {
+    grid-column: 4 / span 3;
+  }
+
+  .photo-card:nth-child(8n + 6) {
+    grid-column: 8 / span 5;
+    margin-top: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .photo-card:nth-child(8n + 7) {
+    grid-column: 2 / span 4;
+  }
+
+  .photo-card:nth-child(8n + 8) {
+    grid-column: 7 / span 3;
+    margin-top: clamp(4rem, 10vw, 9rem);
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 14px;
+
+    .photo-card:nth-child(n) {
+      grid-column: auto;
+      margin-top: 0;
+    }
+
+    .photo-card:nth-child(even) {
+      margin-top: 2.5rem;
+    }
+  }
+
+  @media (max-width: 460px) {
+    grid-template-columns: 1fr;
+
+    .photo-card:nth-child(even) {
+      margin-top: 0;
+    }
+  }
+}
+
 .photo-gallery.is-rows > .photo-card--feature {
   width: min(78%, 1040px);
   margin: clamp(2rem, 6vw, 5rem) auto clamp(2rem, 6vw, 5rem) 0;

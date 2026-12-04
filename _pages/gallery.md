@@ -19,6 +19,17 @@ feature:
   - "IMG_3345 2"
   - boheme_musetta_lifted # closes the opera section
   - IMG_0969 # closes the concert section
+# Studio portraits: laid out together as their own designed spread (large / small, staggered).
+# The 1st and 6th in the gallery order below are the two large ones.
+portraits:
+  - portrait_warm_closeup
+  - headshot_sofa
+  - portrait_sofa_smile
+  - portrait_white_shoulder
+  - headshot_white_hand
+  - portrait_white_seated
+  - headshot_white_closeup
+  - portrait_white_smile
 # The gallery order, grouped by kind of photo (and by colour tone within each group).
 # File names without extension. Photos not listed here are added at the end.
 order:
@@ -48,8 +59,6 @@ order:
   - "Screenshot 2025-03-01 at 17.37.03"
   - "IMG_0592"
   - "IMG_0598"
-  - "WechatIMG27574"
-  - "WechatIMG27554"
   - "IMG_0969"
   # Offstage, on her own
   - "IMG_0960"
@@ -59,9 +68,14 @@ order:
   - "WechatIMG27564"
   - "WechatIMG27560"
   # Studio portraits
+  - "portrait_warm_closeup"
   - "headshot_sofa"
-  - "headshot_white_closeup"
+  - "portrait_sofa_smile"
+  - "portrait_white_shoulder"
   - "headshot_white_hand"
+  - "portrait_white_seated"
+  - "headshot_white_closeup"
+  - "portrait_white_smile"
   # Photos with other people — towards the back
   - "WechatIMG27571"
   - "WechatIMG27550"
@@ -77,9 +91,11 @@ order:
   - "WechatIMG27568"
   - "WechatIMG27569"
   - "WechatIMG27575"
+  - "WechatIMG27574"
   - "WechatIMG27557"
   - "WechatIMG27558"
   - "WechatIMG27562"
+  - "WechatIMG27554"
   - "WechatIMG27547"
   - "WechatIMG27548"
   - "WechatIMG27573"
@@ -118,7 +134,7 @@ order:
   {% for pass in (1..1) %}
     {% for pic in ordered %}
       {% assign n = n | plus: 1 %}
-      <a class="photo-card{% if page.feature contains pic.basename %} photo-card--feature{% endif %}" href="{{ pic.path | relative_url }}" data-lightbox data-reveal style="--d: {{ n | modulo: 3 }}">
+      <a class="photo-card{% if page.feature contains pic.basename %} photo-card--feature{% endif %}{% if page.portraits contains pic.basename %} photo-card--portrait{% endif %}" href="{{ pic.path | relative_url }}" data-lightbox data-reveal style="--d: {{ n | modulo: 3 }}">
         <img src="{{ pic.path | relative_url }}" alt="Weiyi Song — photograph {{ n }}" loading="lazy" decoding="async">
         <span class="photo-card__num">{{ n | prepend: '00' | slice: -2, 2 }}</span>
       </a>
