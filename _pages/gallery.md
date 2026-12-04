@@ -9,9 +9,45 @@ nav: true
 nav_order: 5
 # Photos listed here (file name without extension) are not shown in the gallery (the files stay in assets/pics).
 hide:
+  - WechatIMG27550
+  - WechatIMG27547
+  - WechatIMG27566
   - WechatIMG27572
   - IMG_3346 # near-duplicate of IMG_5960 (same moment); the vertical frame is kept
   - "Screenshot 2025-03-01 at 11.37.11"
+# Photos whose watermark goes in the top-left corner instead of the bottom-right
+# (re-run bin/prepare-gallery after changing this list).
+watermark_top_left:
+  - WechatIMG27557
+  - IMG_5942
+  - IMG_3347
+  - boheme_musetta_cafe
+  - boheme_musetta_lifted
+  - IMG_5947
+  - IMG_5946
+  - IMG_5944
+  - "IMG_3080"
+  - "IMG_3082"
+  - "IMG_6536"
+  - "IMG_0592"
+  - "IMG_0598"
+  - "IMG_0969"
+  - "IMG_0144"
+  - "portrait_white_seated"
+  - "WechatIMG27549"
+  - "WechatIMG27561"
+  - "WechatIMG27569"
+  - "WechatIMG27552"
+  - "WechatIMG27573"
+  - "WechatIMG27576"
+  - "WechatIMG27578"
+  - "WechatIMG27577"
+  - "IMG_3067"
+  - "WechatIMG27554"
+  - "portrait_white_shoulder"
+  - "WechatIMG27571"
+  - "WechatIMG27579"
+  - "WechatIMG27556"
 # Photos listed here are shown large, on their own row, as "pauses" between the columns
 # (they stay at their normal place in the order). Landscape photos work best.
 feature:
@@ -64,9 +100,6 @@ order:
   - "IMG_0960"
   - "IMG_0144"
   - "IMG_2877"
-  - "WechatIMG27563"
-  - "WechatIMG27564"
-  - "WechatIMG27560"
   # Studio portraits
   - "portrait_warm_closeup"
   - "headshot_sofa"
@@ -78,7 +111,6 @@ order:
   - "portrait_white_smile"
   # Photos with other people — towards the back
   - "WechatIMG27571"
-  - "WechatIMG27550"
   - "WechatIMG27549"
   - "WechatIMG27579"
   - "WechatIMG27553"
@@ -95,12 +127,13 @@ order:
   - "WechatIMG27557"
   - "WechatIMG27558"
   - "WechatIMG27562"
+  - "WechatIMG27560"
+  - "WechatIMG27563"
+  - "WechatIMG27564"
   - "WechatIMG27554"
-  - "WechatIMG27547"
   - "WechatIMG27548"
   - "WechatIMG27573"
   - "WechatIMG27552"
-  - "WechatIMG27566"
   - "WechatIMG27559"
   - "WechatIMG27576"
   - "WechatIMG27578"
@@ -108,8 +141,9 @@ order:
 ---
 
 <!--
-  Photos are loaded automatically from assets/pics/.
-  Drop new images into that folder and they will appear here on rebuild.
+  Gallery photos live in assets/pics/ as web-sized, watermarked copies.
+  To add photos: put the full-resolution originals in _originals/pics/ (kept off the
+  website and out of git), then run  bin/prepare-gallery  and rebuild.
 -->
 
 {% assign all_pics = site.static_files | where_exp: "f", "f.path contains '/assets/pics/'" | sort: "name" %}
@@ -134,10 +168,11 @@ order:
   {% for pass in (1..1) %}
     {% for pic in ordered %}
       {% assign n = n | plus: 1 %}
-      <a class="photo-card{% if page.feature contains pic.basename %} photo-card--feature{% endif %}{% if page.portraits contains pic.basename %} photo-card--portrait{% endif %}" href="{{ pic.path | relative_url }}" data-lightbox data-reveal style="--d: {{ n | modulo: 3 }}">
-        <img src="{{ pic.path | relative_url }}" alt="Weiyi Song — photograph {{ n }}" loading="lazy" decoding="async">
+      {% assign sz = site.data.gallery_sizes[pic.basename] %}
+      <button type="button" class="photo-card{% if page.feature contains pic.basename %} photo-card--feature{% endif %}{% if page.portraits contains pic.basename %} photo-card--portrait{% endif %}" data-full="{{ pic.path | relative_url }}"{% if sz %} data-ratio="{{ sz[1] | times: 1.0 | divided_by: sz[0] | round: 4 }}"{% endif %} data-lightbox data-reveal style="--d: {{ n | modulo: 3 }}" aria-label="Open photograph {{ n }}">
+        <img src="{{ pic.path | relative_url }}" alt="Weiyi Song — photograph {{ n }}" {% if sz %}width="{{ sz[0] }}" height="{{ sz[1] }}" {% endif %}loading="lazy" decoding="async" draggable="false">
         <span class="photo-card__num">{{ n | prepend: '00' | slice: -2, 2 }}</span>
-      </a>
+      </button>
     {% endfor %}
   {% endfor %}
 </div>

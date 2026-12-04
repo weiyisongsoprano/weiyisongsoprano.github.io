@@ -2223,6 +2223,12 @@ html.hero-go {
 .photo-card {
   position: relative;
   display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   break-inside: avoid;
   margin: 0 0 14px;
   overflow: hidden;
@@ -2465,11 +2471,41 @@ html.lb-lock .stage-cursor {
   visibility: hidden;
 }
 
+// Image protection — a deterrent against casual saving (see protectImages in stage.js).
+img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none; // no "Save Image" sheet on long-press (iOS)
+  user-select: none;
+}
+
+.lb__shield {
+  position: absolute;
+  inset: 0;
+}
+
+@media print {
+  .photo-gallery,
+  .lb,
+  .bio__portrait,
+  .bio-inline-figure,
+  .hero__media,
+  .finale__img,
+  .contact__img,
+  .poster img {
+    display: none !important;
+  }
+}
+
 // ── 12. Footer ───────────────────────────────────────────────────────────────
 
 .stage-footer {
   position: relative;
   margin-top: clamp(5rem, 12vh, 9rem);
+
+  // the gallery already ends with breathing room of its own
+  body.page-gallery & {
+    margin-top: clamp(1.5rem, 4vh, 3rem);
+  }
   padding: 4.5rem 1.5rem 2.5rem;
   border-top: 1px solid var(--hair);
   text-align: center;

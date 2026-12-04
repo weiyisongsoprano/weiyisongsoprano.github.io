@@ -483,9 +483,14 @@
         if (!img) {
           img = document.createElement("img");
           img.alt = "";
+          img.draggable = false;
           stage.appendChild(img);
+          // transparent shield over the photo, so it cannot be dragged or saved directly
+          var shield = document.createElement("span");
+          shield.className = "lb__shield";
+          stage.appendChild(shield);
         }
-        var src = item.getAttribute("href");
+        var src = item.getAttribute("data-full");
         if (first) {
           img.src = src;
         } else {
@@ -500,7 +505,7 @@
         // warm the neighbours
         [index + 1, index - 1].forEach(function (i) {
           var n = list[(i + list.length) % list.length];
-          if (n) new Image().src = n.getAttribute("href");
+          if (n) new Image().src = n.getAttribute("data-full");
         });
       }
     }
@@ -620,6 +625,9 @@
       var block = null;
       var k = 0;
       var features = 0;
+      // Column heights of the current block, in units of one column width, so each
+      // photo can go to the shortest column and the block ends on an even line.
+      var heights = [];
       var newBlock = function () {
         block = document.createElement("div");
         block.className = "photo-gallery__block";
@@ -630,7 +638,58 @@
           cols.push({ el: c, drift: DRIFT[i % DRIFT.length] });
         }
         gal.appendChild(block);
+        heights = [];
+        placed = [];
+        for (var j = 0; j < n; j++) {
+          placed.push([]);
+          var col = block.children[j];
+          var cw = col.getBoundingClientRect().width || 1;
+          // the staggered start of each column counts towards its height
+          heights.push((parseFloat(getComputedStyle(col).marginTop) || 0) / cw);
+        }
         k = 0;
+      };
+      var GAP = 0.09; // vertical gap between photos, in column widths
+      var placed = [];
+      // When a block is complete, move single photos from the tallest column to the
+      // shortest one for as long as that makes the bottom edge more even.
+      var spreadOf = function (h) {
+        return Math.max.apply(null, h) - Math.min.apply(null, h);
+      };
+      var finishBlock = function () {
+        if (!block || n < 2) return;
+        for (var pass = 0; pass < 10; pass++) {
+          var hi = 0,
+            lo = 0;
+          for (var j = 1; j < n; j++) {
+            if (heights[j] > heights[hi]) hi = j;
+            if (heights[j] < heights[lo]) lo = j;
+          }
+          if (hi === lo || placed[hi].length < 2) break;
+          var best = -1;
+          var bestSpread = spreadOf(heights) - 0.03;
+          placed[hi].forEach(function (it, idx) {
+            var h = heights.slice();
+            h[hi] -= it.r;
+            h[lo] += it.r;
+            var sp = spreadOf(h);
+            if (sp < bestSpread) {
+              bestSpread = sp;
+              best = idx;
+            }
+          });
+          if (best < 0) break;
+          var it = placed[hi].splice(best, 1)[0];
+          block.children[lo].appendChild(it.el);
+          placed[lo].push(it);
+          heights[hi] -= it.r;
+          heights[lo] += it.r;
+        }
+      };
+      var shortest = function () {
+        var best = 0;
+        for (var j = 1; j < heights.length; j++) if (heights[j] < heights[best] - 0.02) best = j;
+        return best;
       };
       var spread = null;
       items.forEach(function (el) {
@@ -646,6 +705,7 @@
             gal.appendChild(spread);
           }
           spread.appendChild(el);
+          finishBlock();
           block = null;
           return;
         }
@@ -655,12 +715,18 @@
           // alternating left / right.
           el.classList.toggle("is-right", features++ % 2 === 1);
           gal.appendChild(el);
+          finishBlock();
           block = null;
           return;
         }
         if (!block) newBlock();
-        block.children[k++ % n].appendChild(el);
+        var target = shortest();
+        var r = (parseFloat(el.getAttribute("data-ratio")) || 0.75) + GAP;
+        block.children[target].appendChild(el);
+        heights[target] += r;
+        placed[target].push({ el: el, r: r });
       });
+      finishBlock();
       drift();
     };
 
@@ -723,6 +789,20 @@
     });
   }
 
+  /* ── Image protection (a deterrent, not a lock) ──────────────────────── */
+  // Blocks the casual ways of saving a photo: right-click / long-press menus and
+  // dragging images out of the page. Form fields and links keep their menus.
+  function protectImages() {
+    var guarded = "img, .photo-card, .lb, .poster, .hero, .finale, .contact, .act, .bio__portrait, .bio-inline-figure";
+    document.addEventListener("contextmenu", function (e) {
+      if (e.target.closest && e.target.closest("input, textarea")) return;
+      if (e.target.closest && e.target.closest(guarded)) e.preventDefault();
+    });
+    document.addEventListener("dragstart", function (e) {
+      if (e.target.closest && e.target.closest(guarded)) e.preventDefault();
+    });
+  }
+
   /* ── Boot ────────────────────────────────────────────────────────────── */
   function boot() {
     splitText();
@@ -734,6 +814,7 @@
     pointer();
     transitions();
     posters();
+    protectImages();
     lightbox();
     galleryRows(); // after lightbox(), which records the photos in page order
     contactForm();

@@ -11,3 +11,5 @@ assets/libs/
 node_modules/
 vendor
 .idea
+# Full-resolution originals of gallery photos: kept on this computer only, never published
+_originals/
